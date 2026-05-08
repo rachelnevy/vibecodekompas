@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Koran Cetak Harian Kompas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Harian Kompas">
+        <span class="brand-mark">K</span>
+        <span>
+          <strong>Harian Kompas</strong>
+          <small>Koran Cetak Harian</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a href="#paket">Paket</a>
+        <a href="#cek-area">Cek area</a>
+        <a href="#bantuan">Bantuan</a>
+      </nav>
+      <a class="topbar-cta" href="#cek-area">Pesan</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img class="hero-image" src="./assets/koran-hero.png" alt="Koran cetak dikirim pagi hari" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">SKU baru untuk kanal langganan dan gerai</p>
+          <h1>Koran cetak harian, diantar langsung ke alamat pembaca.</h1>
+          <p class="hero-copy">
+            Pilih jumlah eksemplar, isi alamat pengiriman, lalu lihat ongkos kirim dan
+            ketersediaan agen secara instan sebelum diarahkan ke pemesanan.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#cek-area">Cek ongkir & agen</a>
+            <a class="secondary-button" href="#bantuan">Hubungi hotline</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-band" id="paket">
+        <div class="section-inner package-grid single">
+          <article class="package-card selected">
+            <div>
+              <p class="card-kicker">SKU harian</p>
+              <h2>Koran Cetak Harian</h2>
+              <p class="issue-date" id="issueDate">Edisi Jumat, 8 Mei 2026</p>
+              <p>Edisi cetak dikirim setiap pagi ke rumah, kantor, kafe, atau titik komunitas.</p>
+            </div>
+            <div class="newspaper-illustration" aria-label="Ilustrasi koran Harian Kompas" role="img">
+              <div class="paper-sheet back"></div>
+              <div class="paper-sheet front">
+                <span class="paper-logo">Harian Kompas</span>
+                <span class="paper-date" id="paperDate">8 Mei 2026</span>
+                <span class="paper-headline"></span>
+                <span class="paper-line"></span>
+                <span class="paper-line short"></span>
+                <span class="paper-columns"></span>
+              </div>
+            </div>
+            <div class="price-row">
+              <strong id="skuPrice">Rp 6.500</strong>
+              <span id="skuPriceNote">/ eksemplar sekali kirim</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="checkout-band" id="cek-area">
+        <div class="section-inner checkout-layout">
+          <div class="form-area">
+            <p class="eyebrow dark">Cek instan</p>
+            <h2>Isi data pengiriman</h2>
+            <form class="order-form" id="orderForm">
+              <label>
+                Nama penerima <span class="required">Wajib</span>
+                <input id="customerName" type="text" placeholder="Contoh: Rachel Nevi" autocomplete="name" required />
+              </label>
+
+              <label>
+                Email <span class="required">Wajib</span>
+                <input id="email" type="email" placeholder="nama@email.com" autocomplete="email" required />
+              </label>
+
+              <div class="field-grid">
+                <label>
+                  Kota <span class="required">Wajib</span>
+                  <select id="city" required>
+                    <option value="jakarta">Jakarta</option>
+                    <option value="tangerang">Tangerang</option>
+                    <option value="bekasi">Bekasi</option>
+                    <option value="depok">Depok</option>
+                    <option value="bogor">Bogor</option>
+                    <option value="bandung">Bandung</option>
+                    <option value="surabaya">Surabaya</option>
+                    <option value="other">Kota lain</option>
+                  </select>
+                </label>
+                <label>
+                  Kode pos <span class="required">Wajib</span>
+                  <input id="postalCode" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="11480" required />
+                </label>
+              </div>
+
+              <label>
+                Alamat lengkap <span class="required">Wajib</span>
+                <textarea id="address" rows="4" placeholder="Nama jalan, nomor, gedung, patokan" required></textarea>
+              </label>
+
+              <div class="field-grid">
+                <label>
+                  Jumlah eksemplar <span class="required">Wajib</span>
+                  <input id="quantity" type="number" min="1" max="100" value="1" required />
+                </label>
+                <label>
+                  Frekuensi
+                  <select id="frequency">
+                    <option value="daily">Setiap hari</option>
+                    <option value="weekly">Setiap minggu</option>
+                    <option value="once">Sekali kirim</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-grid">
+                <label>
+                  Tanggal koran / mulai kirim <span class="required">Wajib</span>
+                  <input id="startDate" type="date" required />
+                </label>
+                <label>
+                  Waktu terima
+                  <select id="deliveryWindow">
+                    <option value="morning">05.00-08.00</option>
+                    <option value="office">08.00-10.00</option>
+                    <option value="flexible">Fleksibel</option>
+                  </select>
+                </label>
+              </div>
+            </form>
+          </div>
+
+          <aside class="summary-panel" aria-live="polite">
+            <p class="card-kicker">Estimasi pesanan</p>
+            <div class="availability" id="availabilityBadge">
+              <span class="status-dot"></span>
+              <strong id="availabilityTitle">Agen tersedia</strong>
+            </div>
+            <p id="availabilityCopy" class="muted">
+              Area pengiriman masuk jangkauan agen Palmerah.
+            </p>
+
+            <dl class="cost-list">
+              <div>
+                <dt id="paperCostLabel">Harga koran</dt>
+                <dd id="paperCost">Rp 6.500</dd>
+              </div>
+              <div>
+                <dt>Ongkos kirim</dt>
+                <dd id="shippingCost">Rp 8.000</dd>
+              </div>
+              <div>
+                <dt>Biaya layanan</dt>
+                <dd id="serviceFee">Rp 0</dd>
+              </div>
+              <div id="savingRow">
+                <dt>Hemat vs sekali kirim</dt>
+                <dd id="savingText">-</dd>
+              </div>
+              <div class="total-row">
+                <dt>Total estimasi</dt>
+                <dd id="totalCost">Rp 14.500</dd>
+              </div>
+            </dl>
+
+            <div class="agent-card" id="agentCard">
+              <span>Agen pengiriman</span>
+              <strong id="agentName">Agen Palmerah</strong>
+              <small id="agentMeta">Estimasi sampai sebelum 08.00 WIB</small>
+            </div>
+
+            <div class="payment-panel" id="paymentPanel" hidden>
+              <span>Pilih metode pembayaran</span>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="va" checked />
+                Virtual Account
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="card" />
+                Kartu kredit/debit
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="qris" />
+                QRIS
+              </label>
+            </div>
+
+            <button class="primary-button full" id="checkoutButton" type="button">Lanjutkan pesanan</button>
+            <a class="hotline-link" id="hotlineButton" href="https://api.whatsapp.com/send?phone=6281290050800" target="_blank" rel="noreferrer">
+              Tanya hotline Kompas Kring
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="support-band" id="bantuan">
+        <div class="section-inner support-grid">
+          <div>
+            <p class="eyebrow dark">Fallback hotline</p>
+            <h2>Jika agen belum tersedia, percakapan langsung masuk ke tim layanan.</h2>
+            <p>
+              Hotline bisa menjelaskan opsi produk lain seperti Kompas.id, ePaper, paket bundling,
+              atau mencatat minat pelanggan untuk area pengiriman baru.
+            </p>
+          </div>
+          <div class="contact-list">
+            <a href="tel:+622125676000">
+              <span>Kompas Kring</span>
+              <strong>+6221 2567 6000</strong>
+            </a>
+            <a href="mailto:hotline@kompas.id">
+              <span>Email</span>
+              <strong>hotline@kompas.id</strong>
+            </a>
+            <a href="https://api.whatsapp.com/send?phone=6281290050800" target="_blank" rel="noreferrer">
+              <span>WhatsApp</span>
+              <strong>+62812 900 50 800</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Prototype landing page koran cetak harian</span>
+      <span>Jam layanan 06.00-16.00 WIB</span>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
