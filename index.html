@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Langganan Kompas</title>
+    <style>
+      :root {
+        --ink: #182234;
+        --muted: #68778b;
+        --line: #d9e2ef;
+        --soft: #f5f8fc;
+        --blue: #006ecb;
+        --blue-dark: #004f9e;
+        --blue-soft: #e9f4ff;
+        --green: #35a112;
+        --green-dark: #26830d;
+        --orange: #f47b20;
+        --gold: #d7ad30;
+        --white: #ffffff;
+        --shadow: 0 18px 46px rgba(18, 38, 68, 0.12);
+        color-scheme: light;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          linear-gradient(180deg, #e9f5ff 0, #f8fbff 300px, #ffffff 720px),
+          #ffffff;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 10px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--blue-dark);
+        font-weight: 900;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 8px;
+        color: #ffffff;
+        background: var(--blue-dark);
+        font-family: Georgia, serif;
+        font-size: 22px;
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .nav-button {
+        min-height: 40px;
+        border: 1px solid #bfd2e8;
+        border-radius: 8px;
+        color: var(--blue-dark);
+        background: rgba(255, 255, 255, 0.86);
+        padding: 0 14px;
+        font-weight: 800;
+      }
+
+      .hero {
+        padding: 42px 0 26px;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(38px, 5vw, 64px);
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .filter-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-top: 1px solid rgba(195, 213, 233, 0.75);
+        border-bottom: 1px solid rgba(195, 213, 233, 0.95);
+        background: rgba(248, 251, 255, 0.94);
+        backdrop-filter: blur(14px);
+      }
+
+      .filter-inner {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 14px;
+        align-items: center;
+        padding: 12px 0;
+      }
+
+      .filter-label {
+        color: #405066;
+        font-size: 14px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .filter-row {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .filter-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter {
+        display: grid;
+        grid-template-columns: 34px minmax(190px, 1fr);
+        gap: 10px;
+        align-items: center;
+        min-width: 286px;
+        min-height: 62px;
+        border: 1px solid #c7d7e8;
+        border-radius: 8px;
+        color: var(--ink);
+        background: #ffffff;
+        padding: 10px 12px;
+        text-align: left;
+      }
+
+      .filter[aria-pressed="true"] {
+        border-color: var(--blue);
+        background: var(--blue-soft);
+        box-shadow: inset 0 0 0 1px var(--blue);
+      }
+
+      .filter-icon {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 8px;
+        color: var(--blue-dark);
+        background: #eef7ff;
+      }
+
+      .filter-copy {
+        display: grid;
+        gap: 2px;
+      }
+
+      .filter-copy strong {
+        font-size: 14px;
+        line-height: 1.2;
+      }
+
+      .filter-copy span {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.25;
+      }
+
+      .consult-row {
+        display: flex;
+        justify-content: center;
+        padding: 12px 0 0;
+      }
+
+      .consult-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 38px;
+        border: 1px solid #b9d5ef;
+        border-radius: 999px;
+        color: var(--blue-dark);
+        background: #ffffff;
+        padding: 0 14px;
+        font-size: 14px;
+        font-weight: 900;
+        box-shadow: 0 8px 22px rgba(16, 66, 112, 0.08);
+      }
+
+      .section {
+        padding: 34px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 18px;
+      }
+
+      h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(28px, 3vw, 42px);
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      .section-head p {
+        max-width: 480px;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .plan-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 18px;
+      }
+
+      .plan-card,
+      .delivery-card,
+      .promo-card,
+      .info-card,
+      .faq-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      .plan-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 284px;
+        gap: 28px;
+        padding: 28px;
+      }
+
+      .plan-title {
+        margin: 0;
+        font-size: clamp(30px, 3vw, 42px);
+        line-height: 1.08;
+      }
+
+      .best-for {
+        margin: 14px 0 0;
+        color: #405066;
+        font-size: 18px;
+        line-height: 1.48;
+      }
+
+      .best-for strong {
+        color: var(--ink);
+      }
+
+      .benefits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .benefits li {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        color: #334155;
+        line-height: 1.45;
+      }
+
+      .check {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        border-radius: 999px;
+        color: #ffffff;
+        background: var(--green);
+        font-size: 14px;
+        font-weight: 900;
+      }
+
+      .buy-box {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        border-radius: 8px;
+        background: var(--soft);
+        padding: 18px;
+      }
+
+      .field-label {
+        margin: 0 0 9px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .periods {
+        display: grid;
+        gap: 8px;
+      }
+
+      .period {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 48px;
+        border: 1px solid #c8d5e5;
+        border-radius: 8px;
+        color: #314052;
+        background: #ffffff;
+        padding: 0 12px;
+        font-weight: 900;
+      }
+
+      .period.active {
+        border-color: var(--blue);
+        color: var(--blue-dark);
+        background: #e7f3ff;
+        box-shadow: inset 0 0 0 1px var(--blue);
+      }
+
+      .period small {
+        color: var(--green-dark);
+        font-weight: 900;
+      }
+
+      .price-label {
+        margin: 16px 0 3px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .price {
+        display: block;
+        color: var(--orange);
+        font-size: 34px;
+        font-weight: 950;
+        line-height: 1.05;
+      }
+
+      .price-note {
+        color: #526273;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .cta,
+      .secondary {
+        display: grid;
+        width: 100%;
+        min-height: 48px;
+        place-items: center;
+        border-radius: 8px;
+        font-weight: 950;
+      }
+
+      .cta {
+        border: 0;
+        color: #ffffff;
+        background: var(--green);
+      }
+
+      .secondary {
+        margin-top: 8px;
+        border: 1px solid #a7c7e9;
+        color: var(--blue-dark);
+        background: #ffffff;
+      }
+
+      .delivery-card {
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px;
+      }
+
+      .delivery-card.is-visible {
+        display: flex;
+      }
+
+      .delivery-card h3 {
+        margin: 0;
+        font-size: 22px;
+      }
+
+      .delivery-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .postcode {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+
+      .postcode input {
+        min-width: 0;
+        height: 46px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0 12px;
+      }
+
+      .postcode button {
+        height: 46px;
+        border: 0;
+        border-radius: 8px;
+        color: #ffffff;
+        background: var(--blue);
+        padding: 0 14px;
+        font-weight: 950;
+      }
+
+      .delivery-note {
+        border-radius: 8px;
+        color: #3f4c5f;
+        background: #fff7ea;
+        padding: 12px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .switch-panel {
+        margin-top: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 14px;
+      }
+
+      .switch-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .switch-heading strong {
+        font-size: 16px;
+      }
+
+      .switch-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .switch-card {
+        display: grid;
+        gap: 9px;
+        min-height: 140px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 14px;
+        text-align: left;
+      }
+
+      .switch-card h3 {
+        margin: 0;
+        font-size: 17px;
+      }
+
+      .switch-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .switch-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: auto;
+      }
+
+      .switch-price {
+        color: var(--orange);
+        font-weight: 950;
+      }
+
+      .switch-action {
+        border: 1px solid #a7c7e9;
+        border-radius: 8px;
+        color: var(--blue-dark);
+        background: #ffffff;
+        padding: 8px 10px;
+        font-weight: 950;
+      }
+
+      .promo-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .promo-card {
+        display: grid;
+        grid-template-columns: 70px minmax(0, 1fr) auto;
+        gap: 20px;
+        align-items: center;
+        padding: 22px;
+        box-shadow: 0 12px 30px rgba(18, 38, 68, 0.08);
+      }
+
+      .promo-logo {
+        display: grid;
+        width: 64px;
+        height: 64px;
+        place-items: center;
+        border-radius: 8px;
+        color: #ffffff;
+        background: conic-gradient(#4285f4, #34a853, #fbbc05, #ea4335, #4285f4);
+        font-size: 34px;
+        font-weight: 950;
+      }
+
+      .promo-logo.telkomsel {
+        background: linear-gradient(135deg, #ef2d2d, #ff8b2c);
+      }
+
+      .promo-card h3 {
+        margin: 0 0 6px;
+        font-size: 24px;
+      }
+
+      .promo-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .promo-price {
+        display: block;
+        margin-top: 10px;
+        color: var(--orange);
+        font-size: 24px;
+        font-weight: 950;
+      }
+
+      .promo-button {
+        display: grid;
+        min-height: 48px;
+        place-items: center;
+        border: 1px solid #d4d9e2;
+        border-radius: 8px;
+        color: #4b5563;
+        background: #ffffff;
+        padding: 0 18px;
+        font-weight: 900;
+        white-space: nowrap;
+        box-shadow: 0 7px 18px rgba(20, 35, 56, 0.12);
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .info-card {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr) auto;
+        gap: 20px;
+        align-items: center;
+        min-height: 170px;
+        padding: 20px;
+        box-shadow: 0 12px 30px rgba(18, 38, 68, 0.08);
+      }
+
+      .info-visual {
+        display: grid;
+        min-height: 110px;
+        place-items: center;
+        border-radius: 8px;
+        color: var(--blue-dark);
+        background: #edf6ff;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 28px;
+        font-weight: 900;
+      }
+
+      .info-visual.gold {
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--blue-dark), var(--gold));
+      }
+
+      .info-card h3 {
+        margin: 0 0 8px;
+        font-size: 23px;
+      }
+
+      .info-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .outline-button {
+        display: grid;
+        min-height: 46px;
+        place-items: center;
+        border: 1px solid #2b65a8;
+        border-radius: 8px;
+        color: #225798;
+        background: #ffffff;
+        padding: 0 18px;
+        font-weight: 950;
+        white-space: nowrap;
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .faq-card {
+        padding: 18px;
+        box-shadow: 0 10px 28px rgba(18, 38, 68, 0.08);
+      }
+
+      .faq-card h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .faq-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .sticky-help {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 30;
+        border: 0;
+        border-radius: 8px;
+        color: #1f7a35;
+        background: #eaffd6;
+        box-shadow: 0 16px 34px rgba(20, 54, 32, 0.18);
+        padding: 13px 16px;
+        font-weight: 950;
+      }
+
+      @media (max-width: 980px) {
+        .filter-inner,
+        .plan-layout,
+        .plan-card,
+        .promo-card,
+        .info-card {
+          grid-template-columns: 1fr;
+        }
+
+        .switch-list,
+        .info-grid,
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .switch-card {
+          min-height: auto;
+        }
+
+        .promo-button,
+        .outline-button {
+          width: fit-content;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .shell {
+          width: min(100% - 20px, 1120px);
+        }
+
+        .nav {
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .nav-actions {
+          gap: 6px;
+        }
+
+        .nav-button {
+          min-height: 38px;
+          padding: 0 10px;
+        }
+
+        .hero {
+          padding-top: 30px;
+          text-align: left;
+        }
+
+        .filter {
+          min-width: 288px;
+        }
+
+        .consult-row {
+          justify-content: flex-start;
+        }
+
+        .section-head {
+          display: block;
+        }
+
+        .section-head p {
+          margin-top: 10px;
+        }
+
+        .plan-card {
+          padding: 18px;
+        }
+
+        .benefits {
+          grid-template-columns: 1fr;
+        }
+
+        .postcode {
+          grid-template-columns: 1fr;
+        }
+
+        .promo-card,
+        .info-card {
+          gap: 14px;
+          padding: 18px;
+        }
+
+        .sticky-help {
+          right: 10px;
+          bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="shell nav">
+        <div class="brand" aria-label="Kompas.id">
+          <span class="brand-mark">K</span>
+          <span>Kompas.id</span>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-button">Gunakan Voucer</button>
+          <button class="nav-button">Masuk</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="shell hero">
+          <h1>Akses berita sesuai preferensi Anda</h1>
+        </section>
+
+        <nav class="filter-wrap" aria-label="Filter kebutuhan langganan">
+          <div class="shell">
+            <div class="filter-inner">
+              <div class="filter-label">Saya ingin...</div>
+              <div class="filter-row">
+                <button class="filter" data-package="digital" aria-pressed="true">
+                  <span class="filter-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                      <rect x="5" y="2.75" width="14" height="18.5" rx="2" stroke="currentColor" stroke-width="2"/>
+                      <path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="filter-copy">
+                    <strong>Akses Kompas Digital berbagai format</strong>
+                    <span>Artikel, ePaper, audio, TTS</span>
+                  </span>
+                </button>
+
+                <button class="filter" data-package="one" aria-pressed="false">
+                  <span class="filter-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                      <path d="M4 6.5h16M4 12h16M4 17.5h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="filter-copy">
+                    <strong>Baca beragam media</strong>
+                    <span>Kompas, Kontan, Kompas.com Plus</span>
+                  </span>
+                </button>
+
+                <button class="filter" data-package="print" aria-pressed="false">
+                  <span class="filter-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                      <path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4Z" stroke="currentColor" stroke-width="2"/>
+                      <path d="M10 8h4M10 12h4M10 16h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="filter-copy">
+                    <strong>Berlangganan koran cetak</strong>
+                    <span>Edisi fisik dikirim ke alamat</span>
+                  </span>
+                </button>
+
+                <button class="filter" data-package="bundle" aria-pressed="false">
+                  <span class="filter-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="5" width="9" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                      <path d="M15 6h5v13h-6V8a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </span>
+                  <span class="filter-copy">
+                    <strong>Digital + koran cetak</strong>
+                    <span>Akses lengkap dan koran rumah</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="consult-row">
+              <a class="consult-link" href="https://api.whatsapp.com/send/?phone=6281280050800" target="_blank" rel="noreferrer">
+                Konsultasi paket yang cocok untuk kebutuhan saya
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <section class="shell section" aria-labelledby="plan-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="plan-heading">Pilihan utama</h2>
+            </div>
+            <p>
+              Detail paket mengikuti pilihan di atas. Pilih periode untuk melihat
+              harga yang sesuai.
+            </p>
+          </div>
+
+          <div class="plan-layout">
+            <div>
+              <article class="plan-card" aria-live="polite">
+                <div>
+                  <h3 class="plan-title" id="plan-title">Kompas Digital Premium</h3>
+                  <p class="best-for" id="best-for">
+                    <strong>Cocok untuk</strong> pembaca yang ingin mengikuti berita
+                    harian, analisis, dan ePaper Kompas secara digital.
+                  </p>
+                  <ul class="benefits" id="plan-benefits"></ul>
+                </div>
+
+                <div class="buy-box">
+                  <div>
+                    <p class="field-label">Pilih periode</p>
+                    <div class="periods" id="periods"></div>
+                    <p class="price-label" id="price-label">Harga langganan</p>
+                    <span class="price" id="plan-price">Rp15.000</span>
+                    <span class="price-note" id="price-note">/ 1 bulan</span>
+                  </div>
+                  <div>
+                    <a class="cta" id="cta" href="#">Berlangganan Sekarang</a>
+                    <a class="secondary" id="secondary-cta" href="#">Lihat detail paket</a>
+                  </div>
+                </div>
+              </article>
+
+              <div class="switch-panel">
+                <div class="switch-heading">
+                  <strong>Paket lain yang mungkin lebih cocok</strong>
+                  <span id="active-summary">Saat ini: Digital Premium</span>
+                </div>
+                <div class="switch-list" id="switch-list"></div>
+              </div>
+            </div>
+
+            <aside class="delivery-card" id="delivery-card">
+              <h3>Cek area pengiriman</h3>
+              <p>
+                Koran cetak hanya dapat dikirim ke area tertentu. Masukkan kode
+                pos agar pembelian lebih jelas sejak awal.
+              </p>
+              <div class="postcode">
+                <input aria-label="Kode pos" placeholder="Masukkan kode pos" inputmode="numeric" />
+                <button>Cek</button>
+              </div>
+              <div class="delivery-note">
+                Untuk detail layanan koran cetak, lanjutkan ke halaman khusus
+                koran setelah memilih paket.
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="shell section" aria-labelledby="promo-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="promo-heading">Promosi berlangsung</h2>
+            </div>
+          </div>
+          <div class="promo-list">
+            <article class="promo-card">
+              <div class="promo-logo">G</div>
+              <div>
+                <h3>Berlangganan lebih mudah dengan Google</h3>
+                <p>Langsung akses konten Kompas.id dengan akun Google Anda.</p>
+                <span class="promo-price">Harga pertama Rp30.000</span>
+              </div>
+              <a class="promo-button" href="#">Subscribe with Google</a>
+            </article>
+            <article class="promo-card">
+              <div class="promo-logo telkomsel">T</div>
+              <div>
+                <h3>Telkomsel Bundling Kompas Digital Premium</h3>
+                <p>Termasuk kuota internet 512MB untuk mulai membaca Kompas.id.</p>
+                <span class="promo-price">Rp25.000 / 1 bulan</span>
+              </div>
+              <a class="promo-button" href="#">Subscribe with MyTelkomsel</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="shell section" aria-labelledby="business-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="business-heading">Untuk organisasi dan profesional</h2>
+            </div>
+          </div>
+          <div class="info-grid">
+            <article class="info-card">
+              <div class="info-visual">Mitra</div>
+              <div>
+                <h3>Berlangganan secara korporasi</h3>
+                <p>
+                  Tingkatkan akses informasi berkualitas untuk tim, institusi,
+                  atau organisasi Anda.
+                </p>
+              </div>
+              <a class="outline-button" href="#">Pelajari</a>
+            </article>
+            <article class="info-card">
+              <div class="info-visual gold">Professional</div>
+              <div>
+                <h3>Kompas Professional Mining</h3>
+                <p>
+                  Laporan industri eksklusif sektor pertambangan untuk kebutuhan
+                  analisis dan pengambilan keputusan profesional.
+                </p>
+              </div>
+              <a class="outline-button" href="#">Pelajari</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="shell section" aria-labelledby="faq-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="faq-heading">Tanya jawab</h2>
+            </div>
+          </div>
+          <div class="faq-grid">
+            <article class="faq-card">
+              <h3>Apa beda Digital Premium dan One Premium?</h3>
+              <p>
+                One Premium mencakup Digital Premium, lalu menambahkan akses ke
+                Kontan dan Kompas.com Plus.
+              </p>
+            </article>
+            <article class="faq-card">
+              <h3>Kalau ingin koran dan akses digital?</h3>
+              <p>
+                Pilih Digital + Koran Cetak agar akses Kompas.id dan pengiriman
+                koran berada dalam satu paket.
+              </p>
+            </article>
+            <article class="faq-card">
+              <h3>Masih bingung memilih?</h3>
+              <p>
+                Hubungi layanan pelanggan untuk rekomendasi paket berdasarkan
+                kebutuhan membaca, alamat, dan periode langganan.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <a class="sticky-help" href="https://api.whatsapp.com/send/?phone=6281280050800" target="_blank" rel="noreferrer">
+        Layanan Pelanggan
+      </a>
+    </div>
+
+    <script>
+      const koranPage = "./koran-cetak.html";
+      const packages = {
+        digital: {
+          nav: "Digital Premium",
+          title: "Kompas Digital Premium",
+          bestFor:
+            "pembaca yang ingin mengikuti berita harian, analisis, ePaper, audio, dan TTS Kompas secara digital.",
+          benefits: [
+            "Artikel premium Kompas.id",
+            "ePaper Kompas",
+            "Audio berita dan TTS",
+            "Akses web, iOS, dan Android"
+          ],
+          periods: [
+            { key: "monthly", label: "1 Bulan", price: "Rp15.000", note: "/ 1 bulan" },
+            { key: "yearly", label: "1 Tahun", price: "Rp110.000", note: "/ 1 tahun", badge: "terbaik" }
+          ],
+          cta: "Berlangganan Digital Premium",
+          href: "#",
+          secondary: "Lihat detail Digital Premium",
+          secondaryHref: "#",
+          needsDelivery: false,
+          switchCopy: "Untuk akses Kompas.id dalam berbagai format digital.",
+        },
+        one: {
+          nav: "One Premium",
+          title: "Kompas One Premium",
+          bestFor:
+            "pembaca yang ingin menikmati Kompas, Kontan, Kompas.com Plus, dan media premium lain dalam satu langganan.",
+          benefits: [
+            "Semua akses Kompas Digital Premium",
+            "Kontan Business Insight",
+            "Kompas.com Plus",
+            "ePaper Kontan dan eTabloid Kontan"
+          ],
+          periods: [
+            { key: "monthly", label: "1 Bulan", price: "Rp49.000", note: "/ 1 bulan" },
+            { key: "yearly", label: "1 Tahun", price: "Rp499.000", note: "/ 1 tahun", badge: "terbaik" }
+          ],
+          cta: "Berlangganan One Premium",
+          href: "#",
+          secondary: "Lihat detail One Premium",
+          secondaryHref: "#",
+          needsDelivery: false,
+          switchCopy: "Untuk akses Kompas, Kontan, Kompas.com Plus, dan ePaper tambahan.",
+        },
+        print: {
+          nav: "Koran Cetak",
+          title: "Koran Kompas Cetak",
+          bestFor:
+            "pembaca yang ingin menerima koran Kompas fisik di rumah, kantor, atau ruang baca.",
+          benefits: [
+            "Koran Kompas cetak dikirim ke alamat",
+            "Rutinitas membaca edisi fisik",
+            "Pilihan periode fleksibel",
+            "Pengiriman mengikuti area layanan"
+          ],
+          periods: [
+            { key: "monthly", label: "1 Bulan", price: "Rp250.000", note: "/ 1 bulan" },
+            { key: "six", label: "6 Bulan", price: "Rp1.353.000", note: "/ 6 bulan", badge: "hemat" }
+          ],
+          cta: "Lanjut ke Koran Cetak",
+          href: koranPage,
+          secondary: "Cek detail koran cetak",
+          secondaryHref: koranPage,
+          needsDelivery: true,
+          switchCopy: "Untuk menerima koran fisik tanpa paket digital.",
+        },
+        bundle: {
+          nav: "Digital + Koran",
+          title: "Kompas Digital Premium + Koran Cetak",
+          bestFor:
+            "pembaca yang ingin akses Kompas.id lengkap sekaligus menerima koran Kompas cetak.",
+          benefits: [
+            "Semua akses Kompas Digital Premium",
+            "Koran Kompas cetak dikirim ke alamat",
+            "Baca lewat web, aplikasi, ePaper, dan edisi fisik",
+            "Satu paket untuk kebutuhan digital dan rumah"
+          ],
+          periods: [
+            { key: "monthly", label: "1 Bulan", price: "Rp250.000", note: "/ 1 bulan" },
+            { key: "six", label: "6 Bulan", price: "Rp1.353.000", note: "/ 6 bulan", badge: "hemat" }
+          ],
+          cta: "Lanjut ke Digital + Koran",
+          href: koranPage,
+          secondary: "Cek detail koran cetak",
+          secondaryHref: koranPage,
+          needsDelivery: true,
+          switchCopy: "Untuk akses digital penuh dan koran cetak dalam satu paket.",
+        }
+      };
+
+      const order = ["digital", "one", "print", "bundle"];
+      let activePackage = "digital";
+      let activePeriod = "monthly";
+
+      const planTitle = document.querySelector("#plan-title");
+      const bestFor = document.querySelector("#best-for");
+      const benefits = document.querySelector("#plan-benefits");
+      const periods = document.querySelector("#periods");
+      const price = document.querySelector("#plan-price");
+      const priceNote = document.querySelector("#price-note");
+      const cta = document.querySelector("#cta");
+      const secondaryCta = document.querySelector("#secondary-cta");
+      const deliveryCard = document.querySelector("#delivery-card");
+      const switchList = document.querySelector("#switch-list");
+      const activeSummary = document.querySelector("#active-summary");
+
+      function benefitTemplate(text) {
+        return `<li><span class="check">✓</span><span>${text}</span></li>`;
+      }
+
+      function setPackage(key) {
+        activePackage = key;
+        const item = packages[key];
+        activePeriod = item.periods[0].key;
+
+        document.querySelectorAll(".filter").forEach((button) => {
+          button.setAttribute("aria-pressed", button.dataset.package === key);
+        });
+
+        planTitle.textContent = item.title;
+        bestFor.innerHTML = `<strong>Cocok untuk</strong> ${item.bestFor}`;
+        benefits.innerHTML = item.benefits.map(benefitTemplate).join("");
+        cta.textContent = item.cta;
+        cta.href = item.href;
+        secondaryCta.textContent = item.secondary;
+        secondaryCta.href = item.secondaryHref;
+        deliveryCard.classList.toggle("is-visible", item.needsDelivery);
+        activeSummary.textContent = `Saat ini: ${item.nav}`;
+
+        renderPeriods();
+        renderSwitches();
+        setPeriod(activePeriod);
+      }
+
+      function renderPeriods() {
+        const item = packages[activePackage];
+        periods.innerHTML = item.periods
+          .map((period) => {
+            const badge = period.badge ? `<small>${period.badge}</small>` : "";
+            return `
+              <button class="period" data-period="${period.key}">
+                <span>${period.label}</span>
+                ${badge}
+              </button>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll("[data-period]").forEach((button) => {
+          button.addEventListener("click", () => setPeriod(button.dataset.period));
+        });
+      }
+
+      function setPeriod(key) {
+        activePeriod = key;
+        const item = packages[activePackage];
+        const selected = item.periods.find((period) => period.key === key) || item.periods[0];
+
+        document.querySelectorAll("[data-period]").forEach((button) => {
+          button.classList.toggle("active", button.dataset.period === selected.key);
+        });
+
+        price.textContent = selected.price;
+        priceNote.textContent = selected.note;
+      }
+
+      function renderSwitches() {
+        switchList.innerHTML = order
+          .filter((key) => key !== activePackage)
+          .map((key) => {
+            const item = packages[key];
+            return `
+              <article class="switch-card">
+                <h3>${item.title}</h3>
+                <p>${item.switchCopy}</p>
+                <div class="switch-meta">
+                  <span class="switch-price">${item.periods[0].price}</span>
+                  <button class="switch-action" data-select="${key}">Pilih</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll("[data-select]").forEach((button) => {
+          button.addEventListener("click", () => {
+            setPackage(button.dataset.select);
+            document.querySelector("#plan-heading").scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
+          });
+        });
+      }
+
+      document.querySelectorAll(".filter").forEach((button) => {
+        button.addEventListener("click", () => setPackage(button.dataset.package));
+      });
+
+      setPackage("digital");
+    </script>
+  </body>
+</html>

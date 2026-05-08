@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Koran Kompas Cetak</title>
+    <style>
+      :root {
+        --ink: #182234;
+        --muted: #667085;
+        --line: #d9e2ef;
+        --blue: #004f9e;
+        --green: #35a112;
+        --orange: #f47b20;
+        --white: #ffffff;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: linear-gradient(180deg, #e8f4ff, #ffffff 440px);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        width: min(1080px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 0;
+      }
+
+      .brand {
+        color: var(--blue);
+        font-weight: 900;
+      }
+
+      .back {
+        border: 1px solid #bfd2e8;
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: var(--blue);
+        background: #ffffff;
+        font-weight: 800;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 30px;
+        align-items: center;
+        padding: 42px 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(40px, 5vw, 68px);
+        line-height: 1.04;
+      }
+
+      .lead {
+        margin: 18px 0 0;
+        color: #405066;
+        font-size: 20px;
+        line-height: 1.55;
+      }
+
+      .paper {
+        min-height: 380px;
+        border: 1px solid #ccd8e6;
+        border-radius: 8px;
+        background: #fffaf0;
+        box-shadow: 0 24px 50px rgba(18, 38, 68, 0.16);
+        padding: 24px;
+      }
+
+      .paper-title {
+        border-bottom: 4px solid var(--blue);
+        color: var(--blue);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 34px;
+        font-weight: 900;
+      }
+
+      .paper-lines {
+        display: grid;
+        gap: 11px;
+        margin-top: 24px;
+      }
+
+      .paper-lines span {
+        height: 10px;
+        border-radius: 999px;
+        background: #dce5ef;
+      }
+
+      .paper-lines span:nth-child(2),
+      .paper-lines span:nth-child(5) {
+        width: 70%;
+      }
+
+      .photo {
+        height: 120px;
+        margin-top: 24px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #0e67a7, #ffb347);
+      }
+
+      .panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 18px;
+        align-items: start;
+        padding-bottom: 44px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 16px 38px rgba(18, 38, 68, 0.1);
+        padding: 24px;
+      }
+
+      .card h2 {
+        margin: 0 0 14px;
+        font-size: 28px;
+      }
+
+      ul {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      li {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 10px;
+        color: #334155;
+        line-height: 1.45;
+      }
+
+      .check {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        border-radius: 999px;
+        color: #ffffff;
+        background: var(--green);
+        font-weight: 900;
+      }
+
+      .price {
+        color: var(--orange);
+        font-size: 34px;
+        font-weight: 950;
+      }
+
+      .note {
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .input-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      input {
+        min-width: 0;
+        height: 46px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0 12px;
+      }
+
+      button,
+      .cta {
+        display: grid;
+        min-height: 46px;
+        place-items: center;
+        border: 0;
+        border-radius: 8px;
+        color: #ffffff;
+        background: var(--green);
+        padding: 0 14px;
+        font-weight: 950;
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .panel {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell nav">
+      <div class="brand">Kompas.id</div>
+      <a class="back" href="./index.html">Kembali ke paket</a>
+    </header>
+
+    <main>
+      <section class="shell hero">
+        <div>
+          <h1>Koran Kompas hadir di alamat Anda</h1>
+          <p class="lead">
+            Nikmati edisi cetak Harian Kompas untuk rutinitas membaca di rumah,
+            kantor, atau ruang baca. Cek area pengiriman sebelum melanjutkan
+            langganan.
+          </p>
+        </div>
+        <div class="paper" aria-hidden="true">
+          <div class="paper-title">KOMPAS</div>
+          <div class="paper-lines">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="photo"></div>
+        </div>
+      </section>
+
+      <section class="shell panel">
+        <article class="card">
+          <h2>Yang Anda dapatkan</h2>
+          <ul>
+            <li><span class="check">✓</span><span>Koran Kompas cetak dikirim ke alamat terdaftar.</span></li>
+            <li><span class="check">✓</span><span>Pilihan periode 1 bulan atau 6 bulan.</span></li>
+            <li><span class="check">✓</span><span>Opsi paket gabungan dengan Kompas Digital Premium.</span></li>
+            <li><span class="check">✓</span><span>Bantuan layanan pelanggan untuk pengiriman dan perubahan alamat.</span></li>
+          </ul>
+        </article>
+
+        <aside class="card">
+          <h2>Cek pengiriman</h2>
+          <div class="price">Rp250.000</div>
+          <p class="note">Mulai dari / 1 bulan. Area pengiriman perlu dicek sebelum checkout.</p>
+          <div class="input-row">
+            <input aria-label="Kode pos" placeholder="Kode pos" inputmode="numeric" />
+            <button>Cek</button>
+          </div>
+          <a class="cta" style="margin-top: 12px" href="./index.html">Pilih paket</a>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
